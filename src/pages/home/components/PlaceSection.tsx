@@ -1,0 +1,178 @@
+import { Section } from "@/components/Section";
+import { css, type Theme } from "@emotion/react";
+import { Typography } from "@mui/material";
+import { DfRadioGroup } from "@/components/ui/RadioGroup";
+import { DfRangeSlider } from "@/components/ui/RangeSlider";
+import { useMemo, useState } from "react";
+import {
+  PLACE_LIST,
+  CONTINENTS,
+  YEARS,
+  type Continent,
+  type YearRange,
+} from "@/pages/home/constants";
+import { DfWarningIcon } from "@/components/ui/Icon";
+
+export default function PlaceSection() {
+  const [continent, setContinent] = useState<Continent>("All");
+  const [yearRange, setYearRange] = useState<YearRange>([1000, 1300]);
+
+  const filteredList = useMemo(() => {
+    return PLACE_LIST.filter(
+      (item) =>
+        (continent === "All" || continent === item.continent) &&
+        yearRange[0] <= item.year &&
+        yearRange[1] >= item.year,
+    );
+  }, [continent, yearRange]);
+
+  return (
+    <Section css={style.container}>
+      <Typography variant="title" component={"h2"}>
+        Duis tincidunt ut ligula vitae mollis.
+      </Typography>
+      <div className="place-filter-wrap">
+        <DfRadioGroup
+          name="region"
+          list={CONTINENTS}
+          value={continent}
+          onChange={setContinent}
+        />
+        <DfRangeSlider list={YEARS} value={yearRange} onChange={setYearRange} />
+      </div>
+      <div
+        className="place-card-wrap"
+        role="region"
+        aria-label="Places"
+        tabIndex={0}
+      >
+        {filteredList.map((item) => (
+          <div className="place-card" key={item.id}>
+            <div className="place-title-wrap">
+              <Typography className="place-title" component={"h3"}>
+                {item.region}
+              </Typography>
+              <Typography className="place-year">{item.year}</Typography>
+            </div>
+            <img className="place-img" src={item.imgUrl} alt={item.region} />
+            <Typography
+              className="place-description"
+              variant="bodySm"
+              component={"p"}
+            >
+              {item.description}
+            </Typography>
+          </div>
+        ))}
+        {filteredList.length === 0 && (
+          <div className="place-no-data" role="status">
+            <DfWarningIcon width={72} height={72} />
+            <Typography className="" variant="titleSm" component="h3">
+              No places found
+            </Typography>
+            <Typography variant="bodySm" component={"p"}>
+              Try a different continent or year range.
+            </Typography>
+          </div>
+        )}
+      </div>
+    </Section>
+  );
+}
+
+const style = {
+  container: (theme: Theme) => css`
+    padding-block: 120px 80px;
+
+    .place-filter-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 20px;
+      margin-top: 60px;
+
+      @media (max-width: 480px) {
+        [role="radiogroup"] {
+          width: 100%;
+
+          label {
+            flex: 1 0 auto;
+            justify-content: center;
+            padding-inline: 2px;
+          }
+
+          span {
+            font-size: 14px;
+          }
+        }
+      }
+    }
+
+    .place-card-wrap {
+      display: flex;
+      flex-direction: row;
+      justify-content: flex-start;
+      gap: 40px;
+      margin-top: 68px;
+      margin-inline: calc(-1 * var(--section-padding));
+      padding-inline: var(--section-padding);
+      overflow-x: auto;
+      scrollbar-width: none;
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+
+      .place-card {
+        flex: none;
+        padding: 15px 20px 20px;
+        max-width: 400px;
+        background: ${theme.palette.background.card};
+        border-radius: 10px;
+
+        .place-title-wrap {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+
+          .place-title {
+            font-weight: 700;
+          }
+        }
+
+        .place-img {
+          display: block;
+          margin-top: 10px;
+          width: 100%;
+          aspect-ratio: 360 / 227;
+          object-fit: cover;
+          border-radius: 5px;
+        }
+
+        .place-description {
+          margin-top: 20px;
+          display: -webkit-box;
+          -webkit-box-orient: vertical;
+          -webkit-line-clamp: 6;
+          line-height: 1.2;
+          overflow: hidden;
+        }
+      }
+
+      .place-no-data {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 5px;
+        padding: 20px;
+        width: 100%;
+        min-height: 415px;
+
+        > h3 {
+          color: #555555;
+        }
+      }
+    }
+  `,
+};

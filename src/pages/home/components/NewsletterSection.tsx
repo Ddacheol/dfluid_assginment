@@ -1,7 +1,7 @@
 import { Section } from "@/components/Section";
-import { IconButton } from "@/components/ui/Button";
-import { SendIcon } from "@/components/ui/Icon";
-import { Input, InputLabel } from "@/components/ui/Input";
+import { DfIconButton } from "@/components/ui/Button";
+import { DfSendIcon } from "@/components/ui/Icon";
+import { DfFormHelperText, DfInput, DfInputLabel } from "@/components/ui/Input";
 import type { InputStatus } from "@/types/ui";
 import type { Theme } from "@emotion/react";
 import { css } from "@emotion/react";
@@ -61,10 +61,10 @@ export default function NewsletterSection() {
           ab illo inventore.
         </Typography>
         <form className="newsletter-form" onSubmit={handleSubmit}>
-          <InputLabel className="newsletter-label" htmlFor="newsletter-input">
+          <DfInputLabel className="newsletter-label" htmlFor="newsletter-input">
             Subscribe to our newsletter
-          </InputLabel>
-          <Input
+          </DfInputLabel>
+          <DfInput
             status={status}
             className="newsletter-input"
             id="newsletter-input"
@@ -74,12 +74,17 @@ export default function NewsletterSection() {
             onChange={handleChangeInput}
             endAdornment={
               <InputAdornment position="end">
-                <IconButton type="submit" disabled={status !== "valid"}>
-                  <SendIcon width={32} height={32} />
-                </IconButton>
+                <DfIconButton type="submit" disabled={status !== "valid"}>
+                  <DfSendIcon width={32} height={32} />
+                </DfIconButton>
               </InputAdornment>
             }
           />
+          {status === "invalid" && (
+            <DfFormHelperText className="newsletter-helper">
+              Please enter a valid email!
+            </DfFormHelperText>
+          )}
         </form>
       </div>
     </Section>
@@ -116,11 +121,18 @@ const style = {
       }
 
       .newsletter-form {
+        position: relative;
         margin-top: 95px;
+        max-width: 500px;
+        margin-inline: auto;
 
         .newsletter-input {
           margin-top: 16px;
-          max-width: 500px;
+        }
+
+        .newsletter-helper {
+          position: absolute;
+          inset: auto;
         }
       }
     }

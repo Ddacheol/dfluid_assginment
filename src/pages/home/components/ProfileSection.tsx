@@ -4,7 +4,7 @@ import { Typography } from "@mui/material";
 import { shuffle } from "@/utils/common";
 import { PROFILE_LIST } from "../constants";
 import { useState } from "react";
-import { LinkButton } from "@/components/ui/Button";
+import { DfLinkButton } from "@/components/ui/Button";
 
 export default function ProfileSection() {
   const [shuffledList] = useState(() => shuffle(PROFILE_LIST));
@@ -16,7 +16,7 @@ export default function ProfileSection() {
       </Typography>
       <div className="profile-list">
         {shuffledList.map((item) => (
-          <div className="profile-wrapper" key={item.id}>
+          <div className="profile-wrap" key={item.id}>
             <img
               className="profile-img"
               src={item.imgUrl}
@@ -32,13 +32,13 @@ export default function ProfileSection() {
             <Typography className="profile-desc" variant="body" component={"p"}>
               {item.description}
             </Typography>
-            <LinkButton
+            <DfLinkButton
               className="profile-link"
               href={item.linkUrl}
               target="_blank"
             >
               LEARN MORE
-            </LinkButton>
+            </DfLinkButton>
           </div>
         ))}
       </div>
@@ -57,7 +57,12 @@ const style = {
       column-gap: 20px;
       margin-top: 70px;
 
-      .profile-wrapper {
+      @media (max-width: 600px) {
+        flex-direction: column;
+        row-gap: 40px;
+      }
+
+      .profile-wrap {
         flex: 1;
         display: flex;
         flex-direction: column;

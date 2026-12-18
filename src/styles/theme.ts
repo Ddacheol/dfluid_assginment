@@ -36,6 +36,10 @@ export const theme = createTheme({
     valid: "#00c300",
     invalid: "#ff6633",
   },
+  fonts: {
+    montserrat: "'Montserrat', sans-serif",
+    exo2: "'Exo 2', sans-serif",
+  },
   typography: {
     fontFamily: "'Montserrat', sans-serif",
     title: {

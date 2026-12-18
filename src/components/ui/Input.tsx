@@ -1,20 +1,15 @@
-import {
-  styled,
-  css,
-  Input as MuiInput,
-  InputLabel as MuiInputLabel,
-} from "@mui/material";
+import { styled, css, Input, InputLabel, FormHelperText } from "@mui/material";
 import type { InputProps } from "@/types/ui";
 
-export const InputLabel = styled(MuiInputLabel)(
+export const DfInputLabel = styled(InputLabel)(
   ({ theme }) => css`
-    font-family: "Exo 2", sans-serif;
+    font-family: ${theme.fonts.exo2};
     font-weight: 700;
     color: ${theme.palette.text.inverse.primary};
   `,
 );
 
-export const Input = styled(MuiInput, {
+export const DfInput = styled(Input, {
   shouldForwardProp: (prop) => prop !== "status",
 })<InputProps>(
   ({ theme, status = "default" }) => css`
@@ -29,7 +24,7 @@ export const Input = styled(MuiInput, {
 
     .MuiInputBase-input {
       padding-inline: 15px;
-      font-family: "Exo 2", sans-serif;
+      font-family: ${theme.fonts.exo2};
       color: ${theme.palette.text.inverse.primary};
 
       &::placeholder {
@@ -41,5 +36,14 @@ export const Input = styled(MuiInput, {
       margin-left: 0;
       padding-right: 10px;
     }
+  `,
+);
+
+export const DfFormHelperText = styled(FormHelperText)(
+  ({ theme }) => css`
+    margin-top: 9px;
+    padding-left: 16px;
+    font-family: ${theme.fonts.exo2};
+    color: ${theme.palette.invalid};
   `,
 );

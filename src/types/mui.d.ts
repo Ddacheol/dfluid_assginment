@@ -3,6 +3,17 @@ import "@mui/material/styles";
 import "@mui/material/Typography";
 
 declare module "@mui/material/styles" {
+  interface Theme {
+    fonts: {
+      montserrat: string;
+      exo2: string;
+    };
+  }
+
+  interface ThemeOptions {
+    fonts?: Theme["fonts"];
+  }
+
   interface PaletteColor {
     hover?: string;
   }
