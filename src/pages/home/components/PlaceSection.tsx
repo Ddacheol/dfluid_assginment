@@ -12,10 +12,13 @@ import {
   type YearRange,
 } from "@/pages/home/constants";
 import { DfWarningIcon } from "@/components/ui/Icon";
+import { fadeIn, fadeUp } from "@/styles/animation";
+import useInView from "@/hooks/use-in-view";
 
 export default function PlaceSection() {
   const [continent, setContinent] = useState<Continent>("All");
   const [yearRange, setYearRange] = useState<YearRange>([1000, 1300]);
+  const { ref, isVisible } = useInView();
 
   const filteredList = useMemo(() => {
     return PLACE_LIST.filter(
@@ -27,11 +30,18 @@ export default function PlaceSection() {
   }, [continent, yearRange]);
 
   return (
-    <Section css={style.container}>
-      <Typography variant="title" component={"h2"}>
+    <Section ref={ref} css={style.container}>
+      <Typography
+        variant="title"
+        component={"h2"}
+        css={fadeIn({ delay: 0.15, duration: 0.7, isVisible })}
+      >
         Duis tincidunt ut ligula vitae mollis.
       </Typography>
-      <div className="place-filter-wrap">
+      <div
+        className="place-filter-wrap"
+        css={fadeUp({ delay: 0.45, duration: 0.7, isVisible })}
+      >
         <DfRadioGroup
           name="region"
           list={CONTINENTS}
@@ -42,9 +52,7 @@ export default function PlaceSection() {
       </div>
       <div
         className="place-card-wrap"
-        role="region"
-        aria-label="Places"
-        tabIndex={0}
+        css={fadeUp({ delay: 0.75, duration: 0.7, isVisible })}
       >
         {filteredList.map((item) => (
           <div className="place-card" key={item.id}>
@@ -65,7 +73,7 @@ export default function PlaceSection() {
           </div>
         ))}
         {filteredList.length === 0 && (
-          <div className="place-no-data" role="status">
+          <div className="place-no-data">
             <DfWarningIcon width={72} height={72} />
             <Typography className="" variant="titleSm" component="h3">
               No places found
@@ -90,22 +98,6 @@ const style = {
       align-items: center;
       gap: 20px;
       margin-top: 60px;
-
-      @media (max-width: 480px) {
-        [role="radiogroup"] {
-          width: 100%;
-
-          label {
-            flex: 1 0 auto;
-            justify-content: center;
-            padding-inline: 2px;
-          }
-
-          span {
-            font-size: 14px;
-          }
-        }
-      }
     }
 
     .place-card-wrap {

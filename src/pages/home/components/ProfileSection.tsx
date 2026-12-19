@@ -5,18 +5,23 @@ import { shuffle } from "@/utils/common";
 import { PROFILE_LIST } from "../constants";
 import { useState } from "react";
 import { DfLinkButton } from "@/components/ui/Button";
+import { fadeIn, fadeUp } from "@/styles/animation";
 
 export default function ProfileSection() {
   const [shuffledList] = useState(() => shuffle(PROFILE_LIST));
 
   return (
     <Section css={style.container}>
-      <Typography variant="title" component={"h1"}>
+      <Typography variant="title" component={"h1"} css={fadeIn({ delay: 0.2 })}>
         Snap Photos and share like <br /> never before
       </Typography>
       <div className="profile-list">
-        {shuffledList.map((item) => (
-          <div className="profile-wrap" key={item.id}>
+        {shuffledList.map((item, index) => (
+          <div
+            className="profile-wrap"
+            key={item.id}
+            css={fadeUp({ delay: 0.6 + index * 0.15 })}
+          >
             <img
               className="profile-img"
               src={item.imgUrl}

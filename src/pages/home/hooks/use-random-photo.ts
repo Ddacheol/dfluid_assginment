@@ -4,11 +4,21 @@ import { getLocalStorage, setLocalStorage } from "@/utils/common";
 import { useQuery } from "@tanstack/react-query";
 
 export default function useRandomPhoto() {
-  const { data = { imgUrl: "", alt: "" }, isFetching } = useQuery({
+  const {
+    data = { imgUrl: "", alt: "" },
+    isFetched,
+    isError,
+  } = useQuery({
     queryKey: ["getRandomPhoto"],
     queryFn: async () => {
-      const existPhoto: RandomPhoto = getLocalStorage("photo");
+      // await new Promise((resolve) => setTimeout(resolve, 2000));
 
+      // return {
+      //   imgUrl: "",
+      //   alt: "test",
+      // };
+
+      const existPhoto: RandomPhoto = getLocalStorage("photo");
       if (existPhoto) return existPhoto;
 
       const photo = await getRandomPhoto();
@@ -17,6 +27,7 @@ export default function useRandomPhoto() {
 
       return photo;
     },
+
     staleTime: Infinity,
     gcTime: Infinity,
     retry: false,
@@ -24,6 +35,7 @@ export default function useRandomPhoto() {
 
   return {
     data,
-    isFetching,
+    isFetched,
+    isError,
   };
 }

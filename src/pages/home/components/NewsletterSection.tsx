@@ -9,10 +9,17 @@ import { InputAdornment, Typography } from "@mui/material";
 import useRandomPhoto from "../hooks/use-random-photo";
 import { useState } from "react";
 import { EMAIL_REGEX } from "../constants";
+import { fadeIn } from "@/styles/animation";
+import mockBg from "@/assets/image/mock.jpg";
+import useInView from "@/hooks/use-in-view";
 
 export default function NewsletterSection() {
-  const { data } = useRandomPhoto();
-  const [email, setEmail] = useState("");
+  const { data, isFetched, isError } = useRandomPhoto();
+  const { ref, isVisible } = useInView();
+  const [email, setEmail] = useState<string>("");
+  const [isImgLoaded, setIsImgLoaded] = useState<boolean>(false);
+  const isAllLoaded = isFetched && isVisible && isImgLoaded;
+
   const status: InputStatus = !email
     ? "default"
     : EMAIL_REGEX.test(email)
@@ -28,12 +35,30 @@ export default function NewsletterSection() {
   const handleSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (status !== "valid") return;
-
     alert("submit success");
   };
 
   return (
-    <Section css={style.container(data.imgUrl)}>
+    <Section ref={ref} css={style.container}>
+      <div
+        className="newsletter-bg"
+        css={fadeIn({
+          delay: 0.2,
+          duration: 1.2,
+          isVisible: isAllLoaded,
+        })}
+      >
+        <img
+          src={isError ? mockBg : data.imgUrl}
+          alt={data.alt}
+          onLoad={() => setIsImgLoaded(true)}
+          onError={(e) => {
+            if (e.currentTarget.getAttribute("src") !== mockBg) {
+              e.currentTarget.src = mockBg;
+            }
+          }}
+        />
+      </div>
       <Typography
         className="newsletter-title"
         variant="titleSm"
@@ -92,15 +117,32 @@ export default function NewsletterSection() {
 }
 
 const style = {
-  container: (imgUrl: string) => (theme: Theme) => css`
+  container: (theme: Theme) => css`
+    position: relative;
+    z-index: 0;
+    background-color: ${theme.palette.text.primary};
     text-align: center;
     padding-block: 152px;
-    background:
-      linear-gradient(
-        ${theme.palette.background.overlay},
-        ${theme.palette.background.overlay}
-      ),
-      url("${imgUrl}") center / cover no-repeat;
+
+    .newsletter-bg {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+
+      img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-color: ${theme.palette.background.overlay};
+      }
+    }
 
     .newsletter-title {
       color: ${theme.palette.text.inverse.primary};

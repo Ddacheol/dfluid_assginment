@@ -1,3 +1,11 @@
+export type AnimationOptions = {
+  /** Delay in seconds. */
+  delay?: number;
+  /** Duration in seconds. */
+  duration?: number;
+  isVisible?: boolean;
+};
+
 export type InputStatus = "default" | "valid" | "invalid";
 
 export type InputProps = {
