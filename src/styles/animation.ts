@@ -13,7 +13,7 @@ const fadeInKeyframes = keyframes`
 const fadeUpKeyframes = keyframes`
   from {
     opacity: 0;
-    transform: translateY(15px);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
@@ -23,9 +23,9 @@ const fadeUpKeyframes = keyframes`
 
 const animation = (
   frames: Keyframes,
-  { delay = 0, duration = 0.6, isVisible = true }: AnimationOptions = {},
+  { delay = 0, duration = 0.85, isVisible = true }: AnimationOptions = {},
 ) => css`
-  animation: ${frames} ${duration}s ease-out ${delay}s both;
+  animation: ${frames} ${duration}s cubic-bezier(0.25, 0.1, 0.4, 1) ${delay}s both;
   animation-play-state: ${isVisible ? "running" : "paused"};
 `;
 

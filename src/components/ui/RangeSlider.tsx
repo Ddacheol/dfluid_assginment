@@ -3,6 +3,7 @@ import { useRef, type PointerEvent } from "react";
 import type { RangeSliderProps } from "@/types/ui";
 
 export const DfRangeSlider = <T extends number>({
+  className,
   list,
   value,
   onChange,
@@ -75,7 +76,7 @@ export const DfRangeSlider = <T extends number>({
   };
 
   return (
-    <RangeSlider>
+    <RangeSlider className={className}>
       <div className="rail" ref={railRef}>
         <div
           className="track"
@@ -114,7 +115,6 @@ const RangeSlider = styled("div")(
     padding: 5px;
     width: 100%;
     height: 50px;
-    max-width: 408px;
     border: solid 1px ${theme.palette.border};
     border-radius: 25px;
 

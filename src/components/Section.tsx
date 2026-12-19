@@ -6,8 +6,16 @@ export const Section = styled("section")(
     width: 100%;
     padding-inline: var(--section-padding);
 
+    ${theme.breakpoints.down("lg")} {
+      --section-padding: 60px;
+    }
+
+    ${theme.breakpoints.down("md")} {
+      --section-padding: 40px;
+    }
+
     ${theme.breakpoints.down("sm")} {
-      --section-padding: 20px;
+      --section-padding: 30px;
     }
   `,
 );

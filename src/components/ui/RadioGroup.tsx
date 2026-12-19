@@ -3,6 +3,7 @@ import { useRef } from "react";
 import type { RadioGroupProps } from "@/types/ui";
 
 export const DfRadioGroup = <T extends string>({
+  className,
   name,
   value,
   list,
@@ -34,7 +35,7 @@ export const DfRadioGroup = <T extends string>({
   };
 
   return (
-    <RadioGroup role="radiogroup" aria-label={name}>
+    <RadioGroup className={className} role="radiogroup" aria-label={name}>
       {list.map((item) => (
         <label key={item}>
           <input
@@ -55,6 +56,7 @@ export const DfRadioGroup = <T extends string>({
 const RadioGroup = styled("div")(
   ({ theme }) => css`
     display: flex;
+    justify-content: space-between;
     align-items: center;
     gap: 5px;
     padding: 5px;
@@ -62,6 +64,10 @@ const RadioGroup = styled("div")(
     height: 50px;
     border: solid 1px ${theme.palette.border};
     border-radius: 25px;
+
+    ${theme.breakpoints.down("sm")} {
+      gap: 0px;
+    }
 
     label {
       display: flex;
@@ -72,6 +78,10 @@ const RadioGroup = styled("div")(
       border-radius: inherit;
       cursor: pointer;
       user-select: none;
+
+      ${theme.breakpoints.down("md")} {
+        padding-inline: 8px;
+      }
     }
 
     input {
@@ -95,6 +105,10 @@ const RadioGroup = styled("div")(
       z-index: 1;
       font-family: ${theme.fonts.exo2};
       transition: color 0.25s;
+
+      ${theme.breakpoints.down("md")} {
+        font-size: 14px;
+      }
     }
   `,
 );

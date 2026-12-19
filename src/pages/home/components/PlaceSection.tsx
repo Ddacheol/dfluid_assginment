@@ -34,25 +34,31 @@ export default function PlaceSection() {
       <Typography
         variant="title"
         component={"h2"}
-        css={fadeIn({ delay: 0.15, duration: 0.7, isVisible })}
+        css={fadeIn({ delay: 0.2, isVisible })}
       >
         Duis tincidunt ut ligula vitae mollis.
       </Typography>
       <div
         className="place-filter-wrap"
-        css={fadeUp({ delay: 0.45, duration: 0.7, isVisible })}
+        css={fadeUp({ delay: 0.65, isVisible })}
       >
         <DfRadioGroup
+          className="place-radio-group"
           name="region"
           list={CONTINENTS}
           value={continent}
           onChange={setContinent}
         />
-        <DfRangeSlider list={YEARS} value={yearRange} onChange={setYearRange} />
+        <DfRangeSlider
+          className="place-range-slider"
+          list={YEARS}
+          value={yearRange}
+          onChange={setYearRange}
+        />
       </div>
       <div
         className="place-card-wrap"
-        css={fadeUp({ delay: 0.75, duration: 0.7, isVisible })}
+        css={fadeUp({ delay: 1.1, isVisible })}
       >
         {filteredList.map((item) => (
           <div className="place-card" key={item.id}>
@@ -92,12 +98,49 @@ const style = {
   container: (theme: Theme) => css`
     padding-block: 120px 80px;
 
+    ${theme.breakpoints.down("lg")} {
+      padding-block: var(--section-padding);
+    }
+
     .place-filter-wrap {
       display: flex;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
       align-items: center;
       gap: 20px;
       margin-top: 60px;
+
+      ${theme.breakpoints.down("md")} {
+        margin-top: 40px;
+      }
+
+      ${theme.breakpoints.down("sm")} {
+        /* flex-direction: column; */
+        flex-wrap: wrap;
+      }
+
+      .place-radio-group {
+        ${theme.breakpoints.down("md")} {
+          flex: 1;
+        }
+
+        /* ${theme.breakpoints.down("sm")} {
+          flex: none;
+          width: 100%;
+        } */
+      }
+
+      .place-range-slider {
+        flex: 1;
+        max-width: 408px;
+
+        ${theme.breakpoints.down("md")} {
+          max-width: 100%;
+        }
+
+        ${theme.breakpoints.down("sm")} {
+          flex-basis: 200px;
+        }
+      }
     }
 
     .place-card-wrap {
@@ -111,6 +154,15 @@ const style = {
       overflow-x: auto;
       scrollbar-width: none;
 
+      ${theme.breakpoints.down("md")} {
+        gap: 25px;
+        margin-top: 45px;
+      }
+
+      ${theme.breakpoints.down("sm")} {
+        gap: clamp(15px, 4vw, 40px);
+      }
+
       &::-webkit-scrollbar {
         display: none;
       }
@@ -121,6 +173,15 @@ const style = {
         max-width: 400px;
         background: ${theme.palette.background.card};
         border-radius: 10px;
+
+        ${theme.breakpoints.down("md")} {
+          max-width: 350px;
+          border-radius: 7px;
+        }
+
+        ${theme.breakpoints.down("sm")} {
+          width: 100%;
+        }
 
         .place-title-wrap {
           display: flex;

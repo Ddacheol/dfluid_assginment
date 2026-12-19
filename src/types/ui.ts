@@ -18,6 +18,7 @@ export type IconProps = {
 };
 
 export type RadioGroupProps<T extends string> = {
+  className?: string;
   name: string;
   value: T;
   list: readonly T[];
@@ -25,6 +26,7 @@ export type RadioGroupProps<T extends string> = {
 };
 
 export type RangeSliderProps<T extends number> = {
+  className?: string;
   list: readonly T[];
   value: [T, T];
   onChange: (value: [T, T]) => void;

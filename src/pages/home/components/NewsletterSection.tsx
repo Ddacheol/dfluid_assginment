@@ -43,8 +43,8 @@ export default function NewsletterSection() {
       <div
         className="newsletter-bg"
         css={fadeIn({
-          delay: 0.2,
-          duration: 1.2,
+          delay: 0.3,
+          duration: 1.6,
           isVisible: isAllLoaded,
         })}
       >
@@ -123,6 +123,10 @@ const style = {
     background-color: ${theme.palette.text.primary};
     text-align: center;
     padding-block: 152px;
+
+    ${theme.breakpoints.down("lg")} {
+      padding-block: var(--section-padding);
+    }
 
     .newsletter-bg {
       position: absolute;

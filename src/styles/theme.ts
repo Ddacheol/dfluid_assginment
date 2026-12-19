@@ -1,16 +1,20 @@
 import { createTheme } from "@mui/material";
 import { resetCSS } from "./reset-css";
 
-export const theme = createTheme({
+const { breakpoints } = createTheme({
   breakpoints: {
     values: {
       xs: 400,
-      sm: 750,
+      sm: 700,
       md: 900,
       lg: 1200,
       xl: 1680,
     },
   },
+});
+
+export const theme = createTheme({
+  breakpoints,
   palette: {
     text: {
       primary: "#000000",
@@ -47,22 +51,46 @@ export const theme = createTheme({
       fontSize: "48px",
       fontWeight: 400,
       lineHeight: 1.5,
+      [breakpoints.down("lg")]: {
+        fontSize: "40px",
+      },
+      [breakpoints.down("sm")]: {
+        fontSize: "30px",
+      },
     },
     titleSm: {
       fontFamily: "'Montserrat', sans-serif",
       fontSize: "24px",
       fontWeight: 700,
       lineHeight: "36px",
+      [breakpoints.down("lg")]: {
+        fontSize: "20px",
+        lineHeight: 1.5,
+      },
+      [breakpoints.down("sm")]: {
+        fontSize: "18px",
+      },
     },
     body: {
       fontSize: "18px",
       fontWeight: 400,
       lineHeight: "30px",
+      [breakpoints.down("lg")]: {
+        fontSize: "16px",
+        lineHeight: 1.5,
+      },
+      [breakpoints.down("sm")]: {
+        fontSize: "14px",
+      },
     },
     bodySm: {
       fontSize: "14px",
       fontWeight: 400,
       lineHeight: "22px",
+      [breakpoints.down("sm")]: {
+        fontSize: "12px",
+        lineHeight: 1.5,
+      },
     },
   },
   components: {
